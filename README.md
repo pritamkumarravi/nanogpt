@@ -2,6 +2,20 @@
 
 A character-level language modeling project based on Andrej Karpathy’s [Let’s build GPT tutorial](https://www.youtube.com/watch?v=kCc8FmEb1nY). It includes a bigram baseline, a plain PyTorch transformer trainer, and the Weights & Biases trainer used for the released weights.
 
+## Training results
+
+![Training and validation cross-entropy loss from step 0 to step 5,000](docs/results/training-loss.png)
+
+![Validation loss from step 2,000 onward, with the minimum at step 4,000 and the final value at step 5,000](docs/results/validation-loss-detail.png)
+
+| Checkpoint | Training loss | Validation loss |
+| --- | ---: | ---: |
+| Step 0 | 4.2846 | 4.2823 |
+| Step 4,000 (lowest validation loss) | 1.1181 | **1.4760** |
+| Step 5,000 (final) | **1.0484** | 1.4890 |
+
+The plots use the saved training log. Each point averages cross-entropy over 200 randomly sampled batches from its split. Validation loss reached its lowest recorded value at step 4,000 and rose slightly as training loss continued to fall.
+
 ## Generate text
 
 Install Python 3.12 and [uv](https://docs.astral.sh/uv/), then run these commands from the repository root. The model repository is private and requires access through Hugging Face.
@@ -29,4 +43,4 @@ The bundled [Tiny Shakespeare corpus](https://github.com/karpathy/char-rnn/blob/
 
 ## Checkpoints
 
-The [Hugging Face model repository](https://huggingface.co/PritamcodesAGI/nanogpt) includes the recommended step-4,000 weights at the root, the step-5,000 final weights, earlier snapshots, and the smaller 32-dimensional experiment. The main run recorded validation loss of **1.4760** at step 4,000 and **1.4890** at step 5,000. These are cross-entropy estimates from randomly sampled validation batches during training.
+The [Hugging Face model repository](https://huggingface.co/PritamcodesAGI/nanogpt) includes the recommended step-4,000 weights at the root, the step-5,000 final weights, earlier snapshots, and the smaller 32-dimensional experiment.
