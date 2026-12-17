@@ -1,0 +1,13 @@
+[project]
+name = "nanogpt"
+version = "0.1.0"
+description = "Character-level GPT experiments on Tiny Shakespeare"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "safetensors>=0.5",
+    "torch>=2.14.1",
+]
+
+[project.optional-dependencies]
+wandb = ["wandb>=0.31.0"]

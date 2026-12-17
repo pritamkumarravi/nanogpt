@@ -1,0 +1,25 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Training outputs and model files
+/checkpoints/
+/weights/
+/wandb/
+/result.txt
+*.pt
+*.pth
+*.safetensors
+*.log
+
+# Local configuration
+.DS_Store
+.env
+.env.*
